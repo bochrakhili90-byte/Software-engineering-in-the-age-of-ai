@@ -102,11 +102,20 @@ gh auth login
 
 Follow the prompts and make sure `gh auth status` confirms you are logged in.
 
-### Clone the course repo
+### Fork and clone the course repo
 
 ```bash
-git clone https://github.com/scottyUX/AI-Augmented-Software-Engineering.git
-cd AI-Augmented-Software-Engineering
+gh repo fork scottyUX/Software-engineering-in-the-age-of-ai --clone
+cd Software-engineering-in-the-age-of-ai
+```
+
+If you do not have write access to the course repo, make changes on your own
+fork. `origin` is your fork (where you push); `upstream` is the instructor's course
+repo (where you fetch updates and target your pull request). Check with `git remote -v`.
+If `upstream` is not listed, add it:
+
+```bash
+git remote add upstream https://github.com/scottyUX/Software-engineering-in-the-age-of-ai.git
 ```
 
 ### What to improve
@@ -126,10 +135,11 @@ change and making sure it is accurate.
 
 ### Create a branch, commit, and open a PR
 
-Create a feature branch:
+Fetch the course repo, then create your feature branch from its `main` branch:
 
 ```bash
-git checkout -b improve-assignment-clarity
+git fetch upstream
+git switch -c improve-assignment-clarity upstream/main
 ```
 
 Make your edit to the assignment file(s), then commit with a clear message:
@@ -143,11 +153,14 @@ git commit -m "Clarify assignment requirements for better student understanding
 - Fixed typo in code snippet"
 ```
 
-Push your branch and open a PR:
+Push your branch to your fork, then open a PR against the instructor's course repo.
+Replace `YOUR_GITHUB_USERNAME` with your GitHub username:
 
 ```bash
 git push -u origin improve-assignment-clarity
-gh pr create \
+gh pr create --repo scottyUX/Software-engineering-in-the-age-of-ai \
+  --base main \
+  --head YOUR_GITHUB_USERNAME:improve-assignment-clarity \
   --title "Improve clarity in Assignment 2" \
   --body "Explains what I improved and why it helps future students."
 ```
