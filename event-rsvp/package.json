@@ -1,0 +1,15 @@
+{
+  "name": "event-rsvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Small Event RSVP app with Express and local JSON file storage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node acceptance.mjs"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

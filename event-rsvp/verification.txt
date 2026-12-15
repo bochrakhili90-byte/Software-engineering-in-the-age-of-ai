@@ -1,0 +1,32 @@
+ORIGINAL (Bolt export): 4 passed, 2 failed
+✔ serves the Event RSVP interface (168.13708ms)
+✔ event CRUD and required-field validation (31.498382ms)
+✔ yes/no RSVP, valid email, and full capacity (11.453149ms)
+✔ events and RSVPs persist across a server restart (192.418905ms)
+✖ editing cannot set capacity below existing yes RSVPs (17.824352ms)
+✖ deleting all events stays empty across a server restart (160.189761ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+
+FINAL (manually patched source):
+> event-rsvp@1.0.0 test
+> node acceptance.mjs
+
+✔ serves the Event RSVP interface (159.348978ms)
+✔ event CRUD and required-field validation (28.770282ms)
+✔ yes/no RSVP, valid email, and full capacity (9.663091ms)
+✔ events and RSVPs persist across a server restart (231.249412ms)
+✔ editing cannot set capacity below existing yes RSVPs (19.682819ms)
+✔ deleting all events stays empty across a server restart (250.376912ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 719.221063
