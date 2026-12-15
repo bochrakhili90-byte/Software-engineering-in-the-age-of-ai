@@ -1,0 +1,5 @@
+Registered tools: search_countries, get_country_details
+search_countries {"query": "Tunisia"} => {"result": [{"name": "Tunisia", "capital": "Tunis", "region": "Africa", "subregion": "Northern Africa"}]}
+get_country_details {"name": "Tunisia"} => [{"name": "Tunisia", "currencies": {"TND": {"name": "Tunisian dinar", "symbol": "د.ت"}}, "languages": {"ara": "Arabic"}, "borders": ["DZA", "LBY"], "flag_url": "https://raw.githubusercontent.com/mledoze/countries/master/data/tun.svg"}]
+get_country_details {"name": "  "} => [{"error": "name must not be empty", "code": "invalid_input"}]
+search_countries {"query": "Atlantis"} => {"result": []}
