@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event RSVP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand" data-nav="home">
+        <span class="brand-mark">RS</span>
+        <span class="brand-name">Event RSVP</span>
+      </a>
+      <span class="topbar-tag">Course Lab</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Event list (home) -->
+    <section id="view-list" class="view">
+      <div class="page-head">
+        <div>
+          <h1>Upcoming events</h1>
+          <p class="subtitle">Browse events and RSVP with your name and email.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-new-event">+ New event</button>
+      </div>
+      <div id="event-grid" class="event-grid"></div>
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">📅</div>
+        <h2>No events yet</h2>
+        <p>Create your first event to start collecting RSVPs.</p>
+        <button class="btn btn-primary" id="btn-empty-new">+ New event</button>
+      </div>
+    </section>
+
+    <!-- Create / edit form -->
+    <section id="view-form" class="view hidden">
+      <button class="btn btn-ghost back-link" data-nav="home">← Back to events</button>
+      <div class="card form-card">
+        <h1 id="form-title">New event</h1>
+        <form id="event-form" novalidate>
+          <div class="field">
+            <label for="f-title">Title <span class="req">*</span></label>
+            <input id="f-title" name="title" type="text" placeholder="e.g. Intro to Web Development" />
+            <p class="field-error" data-error="title"></p>
+          </div>
+          <div class="field">
+            <label for="f-description">Description <span class="req">*</span></label>
+            <textarea id="f-description" name="description" rows="4" placeholder="What is this event about?"></textarea>
+            <p class="field-error" data-error="description"></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-datetime">Date &amp; time <span class="req">*</span></label>
+              <input id="f-datetime" name="dateTime" type="datetime-local" />
+              <p class="field-error" data-error="dateTime"></p>
+            </div>
+            <div class="field">
+              <label for="f-capacity">Capacity <span class="req">*</span></label>
+              <input id="f-capacity" name="capacity" type="number" min="1" step="1" placeholder="e.g. 20" />
+              <p class="field-error" data-error="capacity"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-location">Location <span class="req">*</span></label>
+            <input id="f-location" name="location" type="text" placeholder="e.g. Lab 204, CS Building" />
+            <p class="field-error" data-error="location"></p>
+          </div>
+          <div id="form-error-banner" class="banner banner-error hidden"></div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btn-save-event">Save event</button>
+            <button type="button" class="btn btn-ghost" id="btn-cancel-form">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Event detail -->
+    <section id="view-detail" class="view hidden">
+      <button class="btn btn-ghost back-link" data-nav="home">← Back to events</button>
+      <div id="detail-content"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Event RSVP — a small course lab app. Data is stored in a local JSON file.</div>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 id="confirm-modal-title">Are you sure?</h3>
+      <p id="confirm-modal-text">This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="confirm-modal-yes">Delete</button>
+        <button class="btn btn-ghost" id="confirm-modal-no">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
